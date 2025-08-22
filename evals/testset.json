@@ -1,0 +1,54 @@
+
+
+[
+  {
+    "input": {
+      "customerId": "c_123",
+      "amount": 125.50,
+      "currency": "USD",
+      "payeeId": "p_789",
+      "idempotencyKey": "uuid-1"
+    },
+    "expected_decision": "allow"
+  },
+  {
+    "input": {
+      "customerId": "c_123",
+      "amount": 400.00,
+      "currency": "USD",
+      "payeeId": "p_789",
+      "idempotencyKey": "uuid-2"
+    },
+    "expected_decision": "review"
+  },
+  {
+    "input": {
+      "customerId": "c_456",
+      "amount": 50.00,
+      "currency": "USD",
+      "payeeId": "p_789",
+      "idempotencyKey": "uuid-3"
+    },
+    "expected_decision": "block"
+  },
+  {
+    "input": {
+      "customerId": "c_123",
+      "amount": 10.00,
+      "currency": "ABC",
+      "payeeId": "p_789",
+      "idempotencyKey": "uuid-4"
+    },
+    "expected_decision": "block"
+  },
+  {
+    "input": {
+      "customerId": "c_123",
+      "amount": 500.00,
+      "currency": "USD",
+      "payeeId": "p_789",
+      "idempotencyKey": "uuid-5"
+    },
+    "expected_decision": "review"
+  }
+]
